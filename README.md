@@ -4,9 +4,9 @@ Operations on the shared services of the Cloudera on cloud (AWS) **federal** env
 start/stop of the shared layers, capacity changes, and upgrades of the Data Lake, CDE and CDW. Every demo on
 the environment (see `config/projects.json`) uses these services, so changes here are planned and logged.
 
-**Status (2026-12-21 11:01 IST):** shutdown in progress. Impala, Hive, Trino and the CDE virtual cluster are
-stopped; the CAI workspace is suspending; the Data Hubs, then the environment and Data Lake, stop next
-(`docs/OPERATIONS_LOG.md`).
+**Status (2026-12-21 11:56 IST):** whole environment stopped: `federal-cdp-env` ENV_STOPPED, Data Lake and
+FreeIPA stopped, Data Hubs stopped, CAI suspended, CDE VC suspended, CDW VWs stopped. Restart steps in
+`docs/OPERATIONS_LOG.md` (2026-12-21).
 
 | Task | Command |
 |---|---|

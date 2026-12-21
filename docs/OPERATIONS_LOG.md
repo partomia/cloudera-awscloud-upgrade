@@ -118,10 +118,15 @@ Newest last. Times in IST. No secret values.
   Stopped (23 s). EV Factory-to-Field `platform_ctl.py stop` was not run (not requested).
 - Start again: `python -m fedops.ctl start --only cdw,cde --yes-shared`.
 
-## 2026-12-21 10:46 IST - Rest of the environment being stopped (in progress)
+## 2026-12-21 10:46-11:56 IST - Whole federal environment stopped
 
 - User request: stop the remaining shared services, then the environment and Data Lake.
-- 10:46 `fedops.ctl stop --only cai,nifi,flink,kafka --yes-shared` started. 11:01: CAI `federal-cml-ws`
-  `suspend:started`; NiFi and Kafka AVAILABLE and Flink NODE_FAILURE, all still waiting their turn.
-- Next: `cdp environments stop-environment --environment-name federal-cdp-env` (Data Lake `federal-aw-dl` and
-  FreeIPA) once the workspace and Data Hubs are stopped. EV Factory-to-Field `platform_ctl.py stop` not run.
+- 10:46-11:31 `fedops.ctl stop --only cai,nifi,flink,kafka --yes-shared`: CAI `federal-cml-ws` suspend:finished
+  (1477 s); NiFi STOPPED (519 s); Flink STOPPED from NODE_FAILURE (92 s); Kafka STOPPED (568 s).
+- 11:31 `cdp environments stop-environment --environment-name federal-cdp-env` (operation
+  `fff8803c-cc84-49f2-b5b6-047d7a504aab`): Data Lake `federal-aw-dl` STOPPED by 11:48, FreeIPA next,
+  environment ENV_STOPPED 11:56.
+- Everything is now down (CDE VC and CDW VWs since 10:36). EV Factory-to-Field `platform_ctl.py stop` was not run.
+- Start again in this order: `cdp environments start-environment --environment-name federal-cdp-env` (FreeIPA,
+  Data Lake; check `cdp environments start-environment help` for Data Hub options), then
+  `python -m fedops.ctl start --yes-shared` (kafka, flink, cdw, cde, nifi, cai), then each project's own start.
