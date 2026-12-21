@@ -4,9 +4,9 @@ Operations on the shared services of the Cloudera on cloud (AWS) **federal** env
 start/stop of the shared layers, capacity changes, and upgrades of the Data Lake, CDE and CDW. Every demo on
 the environment (see `config/projects.json`) uses these services, so changes here are planned and logged.
 
-**Status (2026-11-25 12:45 IST):** first live status read. Data Lake already on Runtime 7.3.2 build `81274879`
-(7.3.2 build 83281140 and 7.3.3 offered); CDE 1.26.1 and CDW 2025.0.21.3-3 have upgrades on offer. CDE VC
-20 CPU / 80 GiB (27 / 103 in use), Impala autoscale 1..5. No change applied yet.
+**Status (2026-12-21 10:38 IST):** Impala and the CDE virtual cluster `federal-cde-vc` suspended; Hive and
+Trino (`federal-trino`) stopped; Data Lake, CAI, Kafka and NiFi running; Flink NODE_FAILURE. Start with
+`python -m fedops.ctl start --only cdw,cde --yes-shared`.
 
 | Task | Command |
 |---|---|

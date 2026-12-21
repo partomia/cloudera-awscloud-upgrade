@@ -105,3 +105,15 @@ Newest last. Times in IST. No secret values.
   `cde job run --config-json '{"as_of":"2026-11-24"}'` = #1346.
 - NiFi: node `federal-nifi-nifi0` DISCONNECTED ("Node was Shutdown"), 2 / 3 connected; the API works. SSB shows 0
   jobs in `ssb_default` and `rsingh_default`, no Flink apps on YARN. Only `handson-workshop-cloudera` uses SSB.
+
+## 2026-12-21 10:36-10:38 IST - Impala and CDE virtual cluster suspended; Trino config fixed
+
+- Before: Impala `federal-impala-1` Running (autoscale 5..10); CDE `federal-cde-vc` AppInstalled (quota 100 CPU /
+  300 GiB, 107 / 323Gi requested, 0 runs running or starting); Hive and Trino Stopped; Flink NODE_FAILURE.
+- Trino had been recreated as `federal-trino` = `trino-1797268153-ztlh` (2026.0.24.0-37); `fedops.ctl` failed with
+  KeyError on `federal-trino-1`. Fixed `config/environment.json`, `federal.env` and the skill template (VW id, name,
+  CRN, host, Hue URL).
+- Auto-suspend reads back as enabled (`disableAutoSuspend` false) on all three VWs.
+- User request: `fedops.ctl stop --only cde,cdw --yes-shared`. CDE `federal-cde-vc` AppSuspended (88 s), Impala
+  Stopped (23 s). EV Factory-to-Field `platform_ctl.py stop` was not run (not requested).
+- Start again: `python -m fedops.ctl start --only cdw,cde --yes-shared`.
